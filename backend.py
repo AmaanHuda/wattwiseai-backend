@@ -35,10 +35,10 @@ class EnergyPrediction(BaseModel):
 
 # Location-based electricity rates (INR per kWh)
 ELECTRICITY_RATES = {
-    "house": 6.5,
+    "house": 8.0,
     "office": 8.0,
-    "hostel": 5.5,
-    "other": 7.0
+    "hostel": 8.0,
+    "other": 8.0
 }
 
 # Encode place to numeric
@@ -67,7 +67,7 @@ class EnergyPredictor:
         X = np.column_stack([power, days, hours, place_encoded])
         
         # Target: units consumed with some noise
-        y = (power * days * hours / 1000) * np.random.uniform(0.95, 1.05, n_samples)
+        y = (power* hours* 1/10000 )
         
         # Train model
         self.model = RandomForestRegressor(n_estimators=100, random_state=42)
